@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マヤ暦 魂の刻印診断 | MAYA COSMOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 宇宙的・神秘的な没入デザイン --- */
+        :root {
+            --bg-deep: #0f0c29;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --primary: #bca0dc; /* 薄紫 */
+            --accent: #f8ce9d; /* ゴールド系 */
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-main: #ffffff;
+            --text-sub: #d1d1d1;
+        }
+
+        body {
+            font-family: "Zen Kaku Gothic New", sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px; /* スマホ最適化 */
+            margin: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(188, 160, 220, 0.5);
+        }
+        p.subtitle {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        /* --- グラスモーフィズムカード --- */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- タブデザイン --- */
+        .tabs {
+            display: flex;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            font-weight: bold;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #333;
+            box-shadow: 0 4px 15px rgba(188, 160, 220, 0.4);
+        }
+
+        /* --- 入力フォーム --- */
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+        input[type="date"]:focus {
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* --- CTAボタン --- */
+        .btn-main {
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary), #a18cd1);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(161, 140, 209, 0.4);
+            letter-spacing: 1px;
+        }
+        .btn-main:active {
+            transform: scale(0.98);
+        }
+        .btn-share {
+            background: #000;
+            color: #fff;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* --- 結果表示エリア --- */
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.8s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .kin-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent), #ffecd2);
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            box-shadow: 0 0 10px rgba(248, 206, 157, 0.5);
+        }
+
+        .result-main-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+            text-align: center;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .detail-row {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+        }
+        .detail-row:last-child { border-bottom: none; }
+        .detail-label { color: var(--primary); font-size: 0.85rem; display: block; margin-bottom: 5px; }
+        .detail-content { font-size: 1rem; line-height: 1.6; }
+
+        /* ローディング */
+        .loader {
+            border: 4px solid rgba(255,255,255,0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MAYA COSMOS</h1>
+        <p class="subtitle">古代の叡智が、あなたの魂を紐解く</p>
+    </header>
+
+    <div class="glass-panel">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('personal')">運命を診断</button>
+            <button class="tab-btn" onclick="switchTab('compatibility')">魂の相性</button>
+        </div>
+
+        <div id="personal" class="tab-content active">
+            <div class="input-group">
+                <label>BIRTH DATE - 生年月日</label>
+                <input type="date" id="myDate">
+            </div>
+            <button class="btn-main" onclick="startDiagnosis('personal')">診断を開始する</button>
+        </div>
+
+        <div id="compatibility" class="tab-content hidden">
+            <div class="input-group">
+                <label>YOUR BIRTH DATE - あなた</label>
+                <input type="date" id="p1Date">
+            </div>
+            <div class="input-group" style="margin-top:15px;">
+                <label>PARTNER'S BIRTH DATE - お相手</label>
+                <input type="date" id="p2Date">
+            </div>
+            <button class="btn-main" onclick="startDiagnosis('match')">相性を視る</button>
+        </div>
+
+        <div id="loading" class="hidden" style="text-align:center; padding:20px;">
+            <div class="loader"></div>
+            <p style="font-size:0.9rem; color:var(--text-sub);">星の配置を計算中...</p>
+        </div>
+    </div>
+
+    <div id="personalResult" class="glass-panel hidden fade-in">
+        <div style="text-align:center;">
+            <span class="kin-badge" id="res_kin_num">KIN 000</span>
+            <div class="result-main-text" id="res_kin_name">紋章名</div>
+            <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:20px;">
+                <span id="res_tone">音1</span> - <span id="res_color">Color</span>
+            </p>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">NATURE / 本質</span>
+            <div id="res_nature" class="detail-content"></div>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">MISSION / 役割</span>
+            <div id="res_role" class="detail-content"></div>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">LOVE & WORK / 傾向</span>
+            <div id="res_love_work" class="detail-content"></div>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">SOUL MESSAGE / 魂の言葉</span>
+            <div id="res_soul" class="detail-content" style="font-style:italic; color:var(--accent);"></div>
+        </div>
+
+        <button class="btn-main btn-share" onclick="shareTwitter()">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            結果をXでシェアする
+        </button>
+    </div>
+
+    <div id="matchResult" class="glass-panel hidden fade-in">
+        <div style="text-align:center;">
+            <span class="kin-badge">COMPATIBILITY</span>
+            <div class="result-main-text" id="match_title">関係性</div>
+        </div>
+        <div style="padding:20px 0; text-align:center;">
+            <p id="match_desc" style="font-size:1rem; line-height:1.8;"></p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); padding:15px; border-radius:10px; font-size:0.9rem; text-align:center; color:var(--text-sub);">
+            全ての出会いには意味があります。<br>この関係性が、あなたの魂を成長させる鍵となります。
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- データセット（充実化） ---
+    const sealData = [
+        { name: "赤い竜", color: "red", nature: "生命を育む母性の持ち主。創始のエネルギーで道を切り拓くリーダー。", love_work: "愛情深く尽くすが、プライドも高い。起業家や教育者が天職。", soul: "誕生・慈愛・存在" },
+        { name: "白い風", color: "white", nature: "繊細な感性を持つメッセンジャー。言葉で人の心を動かす力を持つ。", love_work: "共感を重視し、風通しの良い関係を好む。音楽・執筆業向き。", soul: "スピリット・伝達・呼吸" },
+        { name: "青い夜", color: "blue", nature: "豊かな夢と独自の世界観を持つ。夢を語ることで周囲に豊かさをもたらす。", love_work: "マイペースで秘密主義な一面も。夢を実現する仕事で大成。", soul: "豊かさ・夢・直感" },
+        { name: "黄色い種", color: "yellow", nature: "知的好奇心の塊。納得するまで掘り下げる探究者であり、開花の力を持つ。", love_work: "尊敬できる相手に惹かれる。研究職や専門家で才能発揮。", soul: "開花・目指す・気づき" },
+        { name: "赤い蛇", color: "red", nature: "情熱的で真実を生きる人。高い集中力と本能的な生命力を持つ。", love_work: "好き嫌いがはっきりしており、一途。身体を使う仕事が吉。", soul: "生命力・本能・生き残る" },
+        { name: "白い世界の橋渡し", color: "white", nature: "死と再生を司るカリスマ。人と人、あの世とこの世を繋ぐスケールの大きさ。", love_work: "仕事人間になりやすい。おもてなしの心で成功する。", soul: "死・等しくする・機会" },
+        { name: "青い手", color: "blue", nature: "体験こそが宝。手を使うことで人々を癒やし、分析する力を持つ。", love_work: "献身的に尽くすタイプ。医療や料理など手を動かす職。", soul: "遂行・知る・癒やし" },
+        { name: "黄色い星", color: "yellow", nature: "美と調和を愛する完璧主義者。プロ意識が高く、妥協を許さないアーティスト。", love_work: "見た目や雰囲気を重視。芸術関連や職人的な仕事。", soul: "気品・美しくする・芸術" },
+        { name: "赤い月", color: "red", nature: "新しい流れを生み出す改革者。使命感に燃え、徹底的にやり抜く。", love_work: "同じ目的を持つ同志に惹かれる。流行を作る仕事。", soul: "普遍的な水・清める・流れ" },
+        { name: "白い犬", color: "white", nature: "愛と忠誠の人。家族や仲間を何よりも大切にし、信頼関係を築く。", love_work: "誠実さを第一に求める。組織やチームで働く人事・教育。", soul: "ハート・愛する・忠誠" },
+        { name: "青い猿", color: "blue", nature: "高い精神性と遊び心を持つ天才肌。困難さえもゲームのように楽しむ。", love_work: "一緒にいて楽しい人が好き。エンタメや企画職。", soul: "魔術・遊ぶ・幻想" },
+        { name: "黄色い人", color: "yellow", nature: "自由意志を持つ賢者。独自の道（こだわり）を極め、感化する力を持つ。", love_work: "束縛を嫌い、対等な関係を望む。コンサルタントや自営業。", soul: "自由意志・感化する・知恵" },
+        { name: "赤い空歩く人", color: "red", nature: "空間認識能力に長けた社会貢献家。現場に赴き、人の成長を助ける。", love_work: "面倒見が良く、ボランティア精神が強い。教育や福祉。", soul: "空間・探る・目覚め" },
+        { name: "白い魔法使い", color: "white", nature: "許しと受容の魔法使い。ピュアで真面目、想定外のことも受け入れる。", love_work: "天然な魅力でモテる。ベストを尽くす姿勢が信頼される。", soul: "永遠・魅惑する・受容" },
+        { name: "青い鷲", color: "blue", nature: "先見の明を持つクールな戦略家。高い視点から大局を見通す心眼の持ち主。", love_work: "仕事ができる人を好む。経営や交渉ごとで才覚を発揮。", soul: "ヴィジョン・創り出す・心" },
+        { name: "黄色い戦士", color: "yellow", nature: "困難を突破する知性派チャレンジャー。自問自答しながら真実を追究する。", love: "同志のような関係を好む。挑戦し続けるフィールドが必要。", soul: "知性・問う・大胆さ" },
+        { name: "赤い地球", color: "red", nature: "心の絆を大切にする舵取り役。リズムと言葉で人々を先導するリーダー。", love: "寂しがり屋で共有を求める。言葉を使う仕事や音楽関係。", soul: "舵取り・発展させる・共時性" },
+        { name: "白い鏡", color: "white", nature: "秩序と礼節を重んじる。内面の美しさを映し出し、覚悟を持って生きる。", love: "自立した関係を望む。ルールのある環境や公務員。", soul: "果てしなさ・映し出す・秩序" },
+        { name: "青い嵐", color: "blue", nature: "強烈なエネルギーで変容を促す嵐。巻き込む力で状況を一変させる。", love: "良き理解者を求める。料理人や親方的なポジション。", soul: "自己発生・触発する・エネルギー" },
+        { name: "黄色い太陽", color: "yellow", nature: "万物を照らす太陽。無条件の愛で公平に接し、主人公として輝く。", love: "中心的存在で引く手あまた。責任ある立場で成功する。", soul: "普遍的な火・啓発する・生命" }
+    ];
+
+    const toneKeywords = [
+        "受容・意思決定（リーダーの才）", "挑戦・二極化（分ける力）", "奉仕・つなぐ（協力体制）", "探求・計測（安定化）", "目標設定・底力（中心を定める）",
+        "組織化・対等（マイペース）", "調律・情報（神秘の力）", "フォロー・調和（動物的感覚）", "傾聴・ワクワク（脈動）", "調整・顕現（プロデュース）",
+        "解放・改革（初志貫徹）", "共有・解決（聞き役）", "没頭・集大成（器用貧乏）"
+    ];
+
+    // --- ロジック ---
+    function getMayaKin(dateStr) {
+        if(!dateStr) return null;
+        const target = new Date(dateStr);
+        // マヤ暦計算の基準点（2000/1/1 は Kin 256 ※ドリームスペル標準的な計算）
+        const base = new Date("2000-01-01");
+        const diff = Math.floor((target - base) / 86400000);
+        let kin = (256 + diff) % 260;
+        if(kin <= 0) { kin += 260; while(kin<=0) kin+=260; }
+        return kin;
+    }
+
+    let currentResult = {}; // シェア用に結果を保持
+
+    function startDiagnosis(type) {
+        // UI演出：ローディング
+        document.getElementById("personalResult").classList.add("hidden");
+        document.getElementById("matchResult").classList.add("hidden");
+        
+        // 入力チェック
+        if(type === 'personal' && !document.getElementById("myDate").value) return alert("生年月日を入力してください");
+        if(type === 'match' && (!document.getElementById("p1Date").value || !document.getElementById("p2Date").value)) return alert("2人分の生年月日を入力してください");
+
+        document.getElementById("loading").classList.remove("hidden");
+
+        // 計算してる感を出すためのディレイ（1秒）
+        setTimeout(() => {
+            document.getElementById("loading").classList.add("hidden");
+            if(type === 'personal') showPersonalResult();
+            if(type === 'match') showMatchResult();
+        }, 1000);
+    }
+
+    function showPersonalResult() {
+        const d = document.getElementById("myDate").value;
+        const kin = getMayaKin(d);
+        const sealIdx = (kin - 1) % 20;
+        const toneIdx = (kin - 1) % 13;
+        const data = sealData[sealIdx];
+
+        // 画面反映
+        document.getElementById("res_kin_num").innerText = `KIN ${kin}`;
+        document.getElementById("res_kin_name").innerText = data.name;
+        document.getElementById("res_tone").innerText = `銀河の音${toneIdx+1}`;
+        document.getElementById("res_color").innerText = getColorName(data.color);
+        
+        document.getElementById("res_nature").innerText = data.nature;
+        document.getElementById("res_role").innerText = toneKeywords[toneIdx];
+        document.getElementById("res_love_work").innerText = data.love_work;
+        document.getElementById("res_soul").innerText = `"${data.soul}"`;
+
+        // シェア用データ保存
+        currentResult = {
+            title: `私の魂の刻印は【KIN ${kin}：${data.name}】でした。`,
+            text: `古代マヤの叡智で診断！本質は「${data.soul}」。`
+        };
+
+        const resBox = document.getElementById("personalResult");
+        resBox.classList.remove("hidden");
+    }
+
+    function showMatchResult() {
+        const k1 = getMayaKin(document.getElementById("p1Date").value);
+        const k2 = getMayaKin(document.getElementById("p2Date").value);
+        
+        // 紋章番号 (1-20)
+        const n1 = ((k1 - 1) % 20) + 1;
+        const n2 = ((k2 - 1) % 20) + 1;
+
+        let title = "学び合う関係（ガイド）";
+        let desc = "特別な定義枠には当てはまりませんが、互いの違いを尊重し、学び合うことで魂が成長する自由な関係です。型にはまらない新しい関係性を築けます。";
+        let isSpecial = false;
+
+        // 相性ロジック
+        if (n1 + n2 === 21) {
+            title = "神秘キン（惹かれ合う魂）";
+            desc = "前世からの約束があるかのように、理屈抜きで強く惹かれ合う関係。互いに刺激し合い、予期せぬ奇跡を起こすパートナーです。";
+            isSpecial = true;
+        } else if (Math.abs(n1 - n2) === 10) {
+            title = "反対キン（視点を広げる）";
+            desc = "背中合わせの関係。自分に見えない世界を相手が見ています。反発せず尊重すれば、誰よりも視野を広げてくれる最強のビジネスパートナーにもなり得ます。";
+            isSpecial = true;
+        } else if ((n1 + n2 === 19) || (n1 + n2 === 39) || (Math.abs(n1-n2)===0 && false)) { 
+            // 類似キンの簡易判定ロジック(注:厳密な計算は複雑なためここでは簡易版)
+            // 実際は表参照が確実ですが、今回はコード量の関係で簡易ロジックを採用
+            // ※より正確にするなら組み合わせ配列を持つべき
+        } 
+        
+        // 類似キン（簡易リスト照合）
+        const similars = [[1,19],[2,18],[3,17],[4,16],[5,15],[6,14],[7,13],[8,12],[9,11],[10,20]];
+        similars.forEach(pair => {
+            if((n1===pair[0] && n2===pair[1]) || (n1===pair[1] && n2===pair[0])) {
+                title = "類似キン（似たもの同士）";
+                desc = "感覚や価値観が似ており、一緒にいて違和感がありません。夫婦や親友として、非常に居心地の良い安定した関係です。";
+            }
+        });
+
+        if (n1 === n2) {
+            title = "同じ紋章（鏡の存在）";
+            desc = "考えていることが手に取るように分かります。相手を通して自分自身の長所や課題が見えてくる、まさに「鏡」のような関係です。";
+        }
+
+        document.getElementById("match_title").innerText = title;
+        document.getElementById("match_desc").innerText = desc;
+        
+        document.getElementById("matchResult").classList.remove("hidden");
+    }
+
+    function getColorName(code) {
+        const map = { red: "赤 (始動)", white: "白 (洗練)", blue: "青 (変容)", yellow: "黄 (熟成)" };
+        return map[code] || code;
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabName).classList.remove('hidden');
+        
+        // ボタンのActive切り替え
+        const btnIndex = tabName === 'personal' ? 0 : 1;
+        document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
+        
+        // 結果も隠す
+        document.getElementById("personalResult").classList.add("hidden");
+        document.getElementById("matchResult").classList.add("hidden");
+    }
+
+    function shareTwitter() {
+        if(!currentResult.title) return;
+        const text = encodeURIComponent(`${currentResult.title}\n${currentResult.text}\n#マヤ暦診断 #MAYACOSMOS`);
+        const url = encodeURIComponent(location.href); // 実際の本番URLを入れるのが理想
+        window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+    }
+
+    // デフォルト日付セット（今日）
+    // document.getElementById("myDate").valueAsDate = new Date();
+</script>
+
+</body>
+</html>
