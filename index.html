@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>マヤ暦 魂の刻印診断 | MAYA COSMOS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    
     <style>
         /* --- 宇宙的・神秘的な没入デザイン --- */
         :root {
@@ -16,6 +20,7 @@
             --glass-border: rgba(255, 255, 255, 0.2);
             --text-main: #ffffff;
             --text-sub: #d1d1d1;
+            --shadow-alert: #e74c3c; /* 注意喚起色 */
         }
 
         body {
@@ -27,14 +32,14 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: flex-start; /* スマホでのスクロール考慮 */
         }
 
         .container {
             width: 100%;
-            max-width: 600px; /* スマホ最適化 */
+            max-width: 600px;
             margin: 20px;
-            padding-bottom: 40px;
+            padding-bottom: 60px;
         }
 
         /* --- ヘッダー --- */
@@ -145,11 +150,12 @@
         .btn-share {
             background: #000;
             color: #fff;
-            margin-top: 15px;
+            margin-top: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
+            font-size: 1rem;
         }
 
         /* --- 結果表示エリア --- */
@@ -185,11 +191,49 @@
 
         .detail-row {
             border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding: 15px 0;
+            padding: 20px 0;
         }
         .detail-row:last-child { border-bottom: none; }
-        .detail-label { color: var(--primary); font-size: 0.85rem; display: block; margin-bottom: 5px; }
-        .detail-content { font-size: 1rem; line-height: 1.6; }
+        
+        .detail-label { 
+            color: var(--primary); 
+            font-size: 0.85rem; 
+            display: block; 
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .detail-content { 
+            font-size: 1rem; 
+            line-height: 1.8; 
+            color: var(--text-sub);
+        }
+        .detail-content strong {
+            color: #fff;
+        }
+
+        /* シャドウ（注意点）ボックス */
+        .shadow-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(231, 76, 60, 0.15);
+            border-left: 3px solid var(--shadow-alert);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #ffdad9;
+        }
+
+        /* アクション（行動）ボックス */
+        .action-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(248, 206, 157, 0.1);
+            border: 1px dashed var(--accent);
+            border-radius: 10px;
+            text-align: center;
+            color: var(--accent);
+            font-weight: bold;
+        }
 
         /* ローディング */
         .loader {
@@ -246,34 +290,37 @@
     </div>
 
     <div id="personalResult" class="glass-panel hidden fade-in">
-        <div style="text-align:center;">
+        <div style="text-align:center; padding-bottom: 15px; border-bottom:1px solid rgba(255,255,255,0.1);">
             <span class="kin-badge" id="res_kin_num">KIN 000</span>
             <div class="result-main-text" id="res_kin_name">紋章名</div>
-            <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:20px;">
-                <span id="res_tone">音1</span> - <span id="res_color">Color</span>
+            <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:10px;">
+                <span id="res_tone">音1</span> / <span id="res_color">Color</span>
             </p>
         </div>
 
         <div class="detail-row">
-            <span class="detail-label">NATURE / 本質</span>
+            <span class="detail-label">ESSENCE / 本質と才能</span>
             <div id="res_nature" class="detail-content"></div>
         </div>
+        
         <div class="detail-row">
-            <span class="detail-label">MISSION / 役割</span>
+            <span class="detail-label">MISSION / 役割・能力</span>
             <div id="res_role" class="detail-content"></div>
         </div>
+        
         <div class="detail-row">
-            <span class="detail-label">LOVE & WORK / 傾向</span>
-            <div id="res_love_work" class="detail-content"></div>
+            <span class="detail-label">BUSINESS & WORK / 仕事・適性</span>
+            <div id="res_business" class="detail-content"></div>
         </div>
+
         <div class="detail-row">
-            <span class="detail-label">SOUL MESSAGE / 魂の言葉</span>
-            <div id="res_soul" class="detail-content" style="font-style:italic; color:var(--accent);"></div>
+            <span class="detail-label">SHADOW & ACTION / 注意点と覚醒</span>
+            <div id="res_shadow_action" class="detail-content"></div>
         </div>
 
         <button class="btn-main btn-share" onclick="shareTwitter()">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            結果をXでシェアする
+            診断結果をXでシェア
         </button>
     </div>
 
@@ -283,7 +330,7 @@
             <div class="result-main-text" id="match_title">関係性</div>
         </div>
         <div style="padding:20px 0; text-align:center;">
-            <p id="match_desc" style="font-size:1rem; line-height:1.8;"></p>
+            <p id="match_desc" style="font-size:1rem; line-height:1.8; color:var(--text-sub);"></p>
         </div>
         <div style="background:rgba(255,255,255,0.05); padding:15px; border-radius:10px; font-size:0.9rem; text-align:center; color:var(--text-sub);">
             全ての出会いには意味があります。<br>この関係性が、あなたの魂を成長させる鍵となります。
@@ -293,41 +340,211 @@
 </div>
 
 <script>
-    // --- データセット（充実化） ---
+    // --- プロ仕様：深層心理・キャリア分析データ ---
     const sealData = [
-        { name: "赤い竜", color: "red", nature: "生命を育む母性の持ち主。創始のエネルギーで道を切り拓くリーダー。", love_work: "愛情深く尽くすが、プライドも高い。起業家や教育者が天職。", soul: "誕生・慈愛・存在" },
-        { name: "白い風", color: "white", nature: "繊細な感性を持つメッセンジャー。言葉で人の心を動かす力を持つ。", love_work: "共感を重視し、風通しの良い関係を好む。音楽・執筆業向き。", soul: "スピリット・伝達・呼吸" },
-        { name: "青い夜", color: "blue", nature: "豊かな夢と独自の世界観を持つ。夢を語ることで周囲に豊かさをもたらす。", love_work: "マイペースで秘密主義な一面も。夢を実現する仕事で大成。", soul: "豊かさ・夢・直感" },
-        { name: "黄色い種", color: "yellow", nature: "知的好奇心の塊。納得するまで掘り下げる探究者であり、開花の力を持つ。", love_work: "尊敬できる相手に惹かれる。研究職や専門家で才能発揮。", soul: "開花・目指す・気づき" },
-        { name: "赤い蛇", color: "red", nature: "情熱的で真実を生きる人。高い集中力と本能的な生命力を持つ。", love_work: "好き嫌いがはっきりしており、一途。身体を使う仕事が吉。", soul: "生命力・本能・生き残る" },
-        { name: "白い世界の橋渡し", color: "white", nature: "死と再生を司るカリスマ。人と人、あの世とこの世を繋ぐスケールの大きさ。", love_work: "仕事人間になりやすい。おもてなしの心で成功する。", soul: "死・等しくする・機会" },
-        { name: "青い手", color: "blue", nature: "体験こそが宝。手を使うことで人々を癒やし、分析する力を持つ。", love_work: "献身的に尽くすタイプ。医療や料理など手を動かす職。", soul: "遂行・知る・癒やし" },
-        { name: "黄色い星", color: "yellow", nature: "美と調和を愛する完璧主義者。プロ意識が高く、妥協を許さないアーティスト。", love_work: "見た目や雰囲気を重視。芸術関連や職人的な仕事。", soul: "気品・美しくする・芸術" },
-        { name: "赤い月", color: "red", nature: "新しい流れを生み出す改革者。使命感に燃え、徹底的にやり抜く。", love_work: "同じ目的を持つ同志に惹かれる。流行を作る仕事。", soul: "普遍的な水・清める・流れ" },
-        { name: "白い犬", color: "white", nature: "愛と忠誠の人。家族や仲間を何よりも大切にし、信頼関係を築く。", love_work: "誠実さを第一に求める。組織やチームで働く人事・教育。", soul: "ハート・愛する・忠誠" },
-        { name: "青い猿", color: "blue", nature: "高い精神性と遊び心を持つ天才肌。困難さえもゲームのように楽しむ。", love_work: "一緒にいて楽しい人が好き。エンタメや企画職。", soul: "魔術・遊ぶ・幻想" },
-        { name: "黄色い人", color: "yellow", nature: "自由意志を持つ賢者。独自の道（こだわり）を極め、感化する力を持つ。", love_work: "束縛を嫌い、対等な関係を望む。コンサルタントや自営業。", soul: "自由意志・感化する・知恵" },
-        { name: "赤い空歩く人", color: "red", nature: "空間認識能力に長けた社会貢献家。現場に赴き、人の成長を助ける。", love_work: "面倒見が良く、ボランティア精神が強い。教育や福祉。", soul: "空間・探る・目覚め" },
-        { name: "白い魔法使い", color: "white", nature: "許しと受容の魔法使い。ピュアで真面目、想定外のことも受け入れる。", love_work: "天然な魅力でモテる。ベストを尽くす姿勢が信頼される。", soul: "永遠・魅惑する・受容" },
-        { name: "青い鷲", color: "blue", nature: "先見の明を持つクールな戦略家。高い視点から大局を見通す心眼の持ち主。", love_work: "仕事ができる人を好む。経営や交渉ごとで才覚を発揮。", soul: "ヴィジョン・創り出す・心" },
-        { name: "黄色い戦士", color: "yellow", nature: "困難を突破する知性派チャレンジャー。自問自答しながら真実を追究する。", love: "同志のような関係を好む。挑戦し続けるフィールドが必要。", soul: "知性・問う・大胆さ" },
-        { name: "赤い地球", color: "red", nature: "心の絆を大切にする舵取り役。リズムと言葉で人々を先導するリーダー。", love: "寂しがり屋で共有を求める。言葉を使う仕事や音楽関係。", soul: "舵取り・発展させる・共時性" },
-        { name: "白い鏡", color: "white", nature: "秩序と礼節を重んじる。内面の美しさを映し出し、覚悟を持って生きる。", love: "自立した関係を望む。ルールのある環境や公務員。", soul: "果てしなさ・映し出す・秩序" },
-        { name: "青い嵐", color: "blue", nature: "強烈なエネルギーで変容を促す嵐。巻き込む力で状況を一変させる。", love: "良き理解者を求める。料理人や親方的なポジション。", soul: "自己発生・触発する・エネルギー" },
-        { name: "黄色い太陽", color: "yellow", nature: "万物を照らす太陽。無条件の愛で公平に接し、主人公として輝く。", love: "中心的存在で引く手あまた。責任ある立場で成功する。", soul: "普遍的な火・啓発する・生命" }
+        { 
+            name: "赤い竜", 
+            catch: "命を育むカリスマ創始者",
+            summary: "母性愛に溢れ、何もない場所から新しいものを生み出すパイオニア。",
+            business: "【適職：起業家・教育者】<br>前例のないプロジェクトを立ち上げる際に最強の力を発揮します。論理より「血の通った関係」を重視する組織で輝きます。",
+            shadow: "【注意点】プライドが高く、弱音を吐けないため孤立しがち。「任せる勇気」を持つことが覚醒の鍵。",
+            action: "朝一番に太陽の光を浴びる。首の後ろを温める。",
+            color: "red"
+        },
+        { 
+            name: "白い風", 
+            catch: "魂のメッセンジャー",
+            summary: "繊細な感性と言葉の力で、人々の心に「共感の風」を吹かせる表現者。",
+            business: "【適職：広報・ライター・音楽家】<br>風通しの悪い職場では窒息します。自分の想いを自由に発信できる環境が必須。口コミを起こす天才。",
+            shadow: "【注意点】傷つきやすく、一度拗ねると攻撃的になることがあります。「深呼吸」で感情をリセットしてください。",
+            action: "窓を開けて換気をする。好きな音楽を聴く。",
+            color: "white"
+        },
+        { 
+            name: "青い夜", 
+            catch: "夢を現実化する錬金術師",
+            summary: "圧倒的なマイペースさと独特の世界観を持ち、夢を語ることで富を引き寄せる。",
+            business: "【適職：投資家・クリエイター】<br>組織のルールよりも自分の直感を信じるべきです。夢のスケールが大きければ大きいほど、経済的成功もついてきます。",
+            shadow: "【注意点】秘密主義で何を考えているか分からないと思われがち。「お金」への執着が強すぎると運気が逃げます。",
+            action: "寝具にお金をかける。夢日記をつける。",
+            color: "blue"
+        },
+        { 
+            name: "黄色い種", 
+            catch: "納得しないと動かない探究者",
+            summary: "知的好奇心の塊。一つのことを深く掘り下げ、やがて大きな花を咲かせる研究肌。",
+            business: "【適職：エンジニア・専門職・コンサル】<br>「なぜ？」を解決するプロセスに快感を覚えます。浅く広い業務より、専門特化型のポジションが吉。",
+            shadow: "【注意点】理屈っぽく、知識だけで行動しない「頭でっかち」になりがち。まずは「やってみる」柔軟性を。",
+            action: "新しい知識をインプットする。植物を育てる。",
+            color: "yellow"
+        },
+        { 
+            name: "赤い蛇", 
+            catch: "真実を生きる情熱の戦士",
+            summary: "好き嫌いがはっきりしており、高い集中力と生命力で目標を達成する実力者。",
+            business: "【適職：営業・スポーツ選手・警察官】<br>神経を研ぎ澄まして働くため、リラックス下手。短期決戦型のプロジェクトや、成果報酬型の仕事で無双します。",
+            shadow: "【注意点】執着心が強く、嫉妬深くなることがあります。自分の感情をコントロールできれば敵なし。",
+            action: "質の高い睡眠をとる。スキンシップを大切にする。",
+            color: "red"
+        },
+        { 
+            name: "白い世界の橋渡し", 
+            catch: "カリスマ的なコミュニケーター",
+            summary: "スケールが大きく、国境やジャンルを超えて人と人を繋ぐ天性のネゴシエーター。",
+            business: "【適職：貿易・政治家・M&A担当】<br>野心を持ち、大きな舞台に立つことで輝きます。自分のためでなく「相手をもてなす心」が成功の近道。",
+            shadow: "【注意点】仕事にのめり込みすぎて私生活を犠牲にしがち。「手放す」ことで新しいチャンスが入ってきます。",
+            action: "お墓参りや神社参拝。不要なものを捨てる。",
+            color: "white"
+        },
+        { 
+            name: "青い手", 
+            catch: "体験至上主義のヒーラー",
+            summary: "あれこれ考えるより、まずは手をつけて体験する。その経験が人を癒やす力になる。",
+            business: "【適職：医療・料理人・ITエンジニア】<br>手間暇をかけることを厭わない現場主義者。分析力も高く、複雑な問題を解きほぐすのが得意。",
+            shadow: "【注意点】抱え込みすぎて「チャンス」を逃しやすい（青い手＝チャンスを掴む手）。人に仕事を振ることを覚えましょう。",
+            action: "手料理を作る。マッサージを受ける。",
+            color: "blue"
+        },
+        { 
+            name: "黄色い星", 
+            catch: "妥協なき美のプロフェッショナル",
+            summary: "美意識が高く、環境や作品を完璧に整えるアーティスト気質の持ち主。",
+            business: "【適職：デザイナー・美容・職人】<br>雑然とした環境ではストレスで能力が半減します。細部までこだわる仕事で、プロとして高い評価を得ます。",
+            shadow: "【注意点】他人にも自分と同じ完璧さを求めて批判的になりがち。「ゆとり」と「寛容さ」がテーマ。",
+            action: "部屋を片付ける。一流の芸術に触れる。",
+            color: "yellow"
+        },
+        { 
+            name: "赤い月", 
+            catch: "時代を変える改革の旗手",
+            summary: "新しい流れ（トレンド）を生み出す使命感を持ち、徹底的にやり抜く信念の人。",
+            business: "【適職：メディア・ファッション・企画】<br>古い体制を壊し、新しい常識を作ります。常に「新しさ」が求められる最前線に身を置いてください。",
+            shadow: "【注意点】頑固で融通が利かない一面も。自分の感情に溺れず、客観的な視点を持つことが重要。",
+            action: "温泉やサウナに行く。水分をたくさん摂る。",
+            color: "red"
+        },
+        { 
+            name: "白い犬", 
+            catch: "信頼と忠誠のガーディアン",
+            summary: "一度信じた相手にはとことん尽くす。家族や仲間を何よりも大切にする愛の人。",
+            business: "【適職：公務員・人事・秘書】<br>トップダウンの組織でも誠実に機能します。「誰と働くか」が最重要で、尊敬できる上司の下で最大の能力を発揮。",
+            shadow: "【注意点】感情的になり、言葉がきつくなることがあります（キャンキャン吠える）。身内びいきに注意。",
+            action: "家族と食事をする。仲間との約束を守る。",
+            color: "white"
+        },
+        { 
+            name: "青い猿", 
+            catch: "困難を笑いに変える天才",
+            summary: "高い知性と精神性を持ちながら、人生をゲームのように楽しむトリックスター。",
+            business: "【適職：エンタメ・コピーライター・自由業】<br>深刻さは厳禁。遊び心のある企画や、自由度の高い環境で天才的なひらめきを見せます。",
+            shadow: "【注意点】ふざけていると誤解されやすい。真面目な場面でもユーモアを忘れず、周囲を明るくすれば勝ち。",
+            action: "人を笑わせる。ゲームや趣味に没頭する。",
+            color: "blue"
+        },
+        { 
+            name: "黄色い人", 
+            catch: "自由を愛する道理の賢者",
+            summary: "型にはまらず、自分の信じる「道（こだわり）」を極める自立した影響者。",
+            business: "【適職：コンサルタント・ジャーナリスト・フリーランス】<br>束縛や理不尽な命令は大嫌い。「一芸」に秀でることで、組織に属さずとも生きていける力があります。",
+            shadow: "【注意点】理屈っぽく、人の話を聞かない傾向。「協力」ではなく「理解」を示すことで人はついてきます。",
+            action: "本を読む。得意分野を極める勉強をする。",
+            color: "yellow"
+        },
+        { 
+            name: "赤い空歩く人", 
+            catch: "現場主義の社会貢献リーダー",
+            summary: "人の成長を助けることに喜びを感じる教育者。空間認識能力が高く、現場で輝く。",
+            business: "【適職：教育・福祉・NPO代表】<br>机上の空論ではなく、現場に足を運ぶことで真実を掴みます。ボランティア精神がビジネスを加速させます。",
+            shadow: "【注意点】良かれと思って干渉しすぎることがある。「見守る」ことも愛情の一つです。",
+            action: "新しい場所に出かける。社会貢献活動に参加する。",
+            color: "red"
+        },
+        { 
+            name: "白い魔法使い", 
+            catch: "全てを受け入れる受容の聖人",
+            summary: "ピュアで真面目。想定外のトラブルも魔法のように解決（許容）する器の大きさ。",
+            business: "【適職：カウンセラー・宗教家・カスタマーサポート】<br>人を疑うことを知りません。その純粋さが信頼を集め、自然と人が集まるリーダーになります。",
+            shadow: "【注意点】騙されやすい。また、責任感が強すぎて背負い込みすぎる傾向。「まあいいか」の精神が必要。",
+            action: "瞑想をする。サプライズを楽しむ。",
+            color: "white"
+        },
+        { 
+            name: "青い鷲", 
+            catch: "先見の明を持つクールな戦略家",
+            summary: "上空から獲物を狙うように、大局観を持ってビジネスの勝機を見極める。",
+            business: "【適職：経営者・コンサル・パイロット】<br>目先の利益より、5年後10年後のビジョンを描くのが得意。交渉ごとや戦略立案で右に出る者はいません。",
+            shadow: "【注意点】批判的で冷徹に見られがち。心（モチベーション）が満たされないと急降下します。",
+            action: "高い場所に行く。将来の年表を書く。",
+            color: "blue"
+        },
+        { 
+            name: "黄色い戦士", 
+            catch: "困難を突破する実務家",
+            summary: "「なぜ？」と自問自答しながら、どんな障壁も大胆な行動力で突破するチャレンジャー。",
+            business: "【適職：プロジェクトマネージャー・弁護士・実業家】<br>ピンチの時こそ燃えるタイプ。生涯現役で、常に新しい目標（ターゲット）を必要とします。",
+            shadow: "【注意点】ストレートすぎて言葉が足りない。「報告・連絡・相談」を意識すると信頼度が倍増。",
+            action: "新しい目標を立てる。背筋を伸ばして歩く。",
+            color: "yellow"
+        },
+        { 
+            name: "赤い地球", 
+            catch: "言葉で人を動かす舵取り役",
+            summary: "心と心の繋がり（シンクロニシティ）を重視し、言葉の力で組織を牽引するリーダー。",
+            business: "【適職：チームリーダー・広告代理店・歌手】<br>リズム感が大切。良い仲間と良い環境に身を置けば、驚くような偶然の一致で成功への道が開かれます。",
+            shadow: "【注意点】過去を引きずりやすい。終わったことより「今、ここ」に集中することでリズムが整います。",
+            action: "歌を歌う。信頼できる仲間と語り合う。",
+            color: "red"
+        },
+        { 
+            name: "白い鏡", 
+            catch: "覚悟と礼節の守護者",
+            summary: "内面の美しさが現実に反映される。高い道徳観と「覚悟」を持って生きる求道者。",
+            business: "【適職：裁判官・神職・公務員】<br>ルールや秩序を守る環境で力を発揮。甘えを断ち切り、自立した姿勢が周囲の模範となります。",
+            shadow: "【注意点】枠にはまりすぎて息苦しくなることも。自分にも他人にも「遊び（余白）」を持たせて。",
+            action: "鏡を磨く。神社にお参りする。",
+            color: "white"
+        },
+        { 
+            name: "青い嵐", 
+            catch: "周囲を巻き込む変革のエネルギー",
+            summary: "凄まじいエネルギーで周囲を巻き込み、状況を一変させるパワーの持ち主。",
+            business: "【適職：飲食店経営・営業統括・親方】<br>「かまど」の神様でもあり、食に関わると吉。自分が「惚れ込んだ」仕事なら、寝食を忘れて没頭し成果を出します。",
+            shadow: "【注意点】思い込みが激しく、暴走すると周囲が疲弊します。良き理解者（ブレーキ役）を見つけること。",
+            action: "美味しい料理を食べる。キッチンを掃除する。",
+            color: "blue"
+        },
+        { 
+            name: "黄色い太陽", 
+            catch: "万物を照らす無条件の愛",
+            summary: "天真爛漫で細かいことは気にしない。存在するだけで周りを明るくする主人公。",
+            business: "【適職：オーナー社長・政治家・タレント】<br>誰に対しても平等。責任ある立場に立つことで、そのカリスマ性が開花します。富を分配する意識が重要。",
+            shadow: "【注意点】「当たり前」の基準が高く、人の気持ちに鈍感な時も。「聞く耳」を持つと完全無欠に。",
+            action: "日光浴をする。感謝の言葉を伝える。",
+            color: "yellow"
+        }
     ];
 
-    const toneKeywords = [
-        "受容・意思決定（リーダーの才）", "挑戦・二極化（分ける力）", "奉仕・つなぐ（協力体制）", "探求・計測（安定化）", "目標設定・底力（中心を定める）",
-        "組織化・対等（マイペース）", "調律・情報（神秘の力）", "フォロー・調和（動物的感覚）", "傾聴・ワクワク（脈動）", "調整・顕現（プロデュース）",
-        "解放・改革（初志貫徹）", "共有・解決（聞き役）", "没頭・集大成（器用貧乏）"
+    // --- 銀河の音（能力・役割データ） ---
+    const toneData = [
+        { name: "音1", role: "受容・意思決定", desc: "リーダーの才があります。即断即決し、先頭に立って道を切り拓くことで運気が上がります。" },
+        { name: "音2", role: "挑戦・二極化", desc: "分類する力に長けています。白黒はっきりさせ、ライバルがいることで能力が伸びるタイプです。" },
+        { name: "音3", role: "奉仕・つなぐ", desc: "協力体制を作る調整役。異なる要素を結びつけ、未知のものを生み出す「仲人」のような力があります。" },
+        { name: "音4", role: "探求・計測", desc: "物事を形にするプロ。細部まで計測し、システムやルーチンを確立することで安定をもたらします。" },
+        { name: "音5", role: "目標設定・底力", desc: "中心を定める力。控えめに見えて底知れぬパワーを持ち、目標が決まった時のスピードは最強です。" },
+        { name: "音6", role: "組織化・対等", desc: "動じないマイペースさ。冷静に状況を判断し、組織を円滑に回すバランサーとして活躍します。" },
+        { name: "音7", role: "調律・情報", desc: "神秘の力と情報収集能力。大量の情報から本質を見抜き、周囲の波長を合わせるチューナーです。" },
+        { name: "音8", role: "フォロー・調和", desc: "生き物のような感覚で周囲を包み込みます。親心を持って人に接することで、組織に調和をもたらします。" },
+        { name: "音9", role: "傾聴・ワクワク", desc: "元気を広げる拡張者。人の話を聞き入れ、自身がワクワクすることで、周囲にも幸運を伝染させます。" },
+        { name: "音10", role: "調整・顕現", desc: "形にするプロデューサー。人や物の才能を見抜き、調整することで、理想を現実のものにします。" },
+        { name: "音11", role: "解放・改革", desc: "現状を打破するエネルギー。初志貫徹の精神で、閉塞感のある状況に風穴を開ける改革者です。" },
+        { name: "音12", role: "共有・解決", desc: "集大成に向かうカウンセラー。人の話を聞き、問題を解決に導くことで信頼を得ます。孤独は敵。" },
+        { name: "音13", role: "没頭・集大成", desc: "器用でオールマイティ。予期せぬミラクルを起こす人。一つのことに没頭すると次元を超えます。" }
     ];
 
     // --- ロジック ---
     function getMayaKin(dateStr) {
         if(!dateStr) return null;
         const target = new Date(dateStr);
-        // マヤ暦計算の基準点（2000/1/1 は Kin 256 ※ドリームスペル標準的な計算）
         const base = new Date("2000-01-01");
         const diff = Math.floor((target - base) / 86400000);
         let kin = (256 + diff) % 260;
@@ -348,7 +565,7 @@
 
         document.getElementById("loading").classList.remove("hidden");
 
-        // 計算してる感を出すためのディレイ（1秒）
+        // 計算してる感を出すためのディレイ
         setTimeout(() => {
             document.getElementById("loading").classList.add("hidden");
             if(type === 'personal') showPersonalResult();
@@ -361,23 +578,42 @@
         const kin = getMayaKin(d);
         const sealIdx = (kin - 1) % 20;
         const toneIdx = (kin - 1) % 13;
-        const data = sealData[sealIdx];
+        const sData = sealData[sealIdx];
+        const tData = toneData[toneIdx];
 
         // 画面反映
         document.getElementById("res_kin_num").innerText = `KIN ${kin}`;
-        document.getElementById("res_kin_name").innerText = data.name;
-        document.getElementById("res_tone").innerText = `銀河の音${toneIdx+1}`;
-        document.getElementById("res_color").innerText = getColorName(data.color);
+        document.getElementById("res_kin_name").innerText = sData.name;
+        document.getElementById("res_tone").innerText = `${tData.name} - ${tData.role}`;
+        document.getElementById("res_color").innerText = getColorName(sData.color);
         
-        document.getElementById("res_nature").innerText = data.nature;
-        document.getElementById("res_role").innerText = toneKeywords[toneIdx];
-        document.getElementById("res_love_work").innerText = data.love_work;
-        document.getElementById("res_soul").innerText = `"${data.soul}"`;
+        // キャッチコピーと本質
+        document.getElementById("res_nature").innerHTML = 
+            `<strong style="font-size:1.1em; color:var(--accent); display:block; margin-bottom:5px;">「${sData.catch}」</strong>${sData.summary}`;
+        
+        // 役割（音の解説）
+        document.getElementById("res_role").innerHTML = 
+            `<strong>${tData.role}：</strong><br>${tData.desc}`;
+
+        // ビジネス・キャリア
+        document.getElementById("res_business").innerHTML = 
+            `${sData.business}`;
+
+        // シャドウ・アクション
+        const shadowHtml = `
+            <div class="shadow-box">
+                ${sData.shadow}
+            </div>
+            <div class="action-box">
+                ★覚醒アクション：${sData.action}
+            </div>
+        `;
+        document.getElementById("res_shadow_action").innerHTML = shadowHtml;
 
         // シェア用データ保存
         currentResult = {
-            title: `私の魂の刻印は【KIN ${kin}：${data.name}】でした。`,
-            text: `古代マヤの叡智で診断！本質は「${data.soul}」。`
+            title: `私の魂の刻印は【KIN ${kin}：${sData.name}】`,
+            text: `キャッチコピーは「${sData.catch}」。古代マヤの叡智で診断！`
         };
 
         const resBox = document.getElementById("personalResult");
@@ -394,21 +630,14 @@
 
         let title = "学び合う関係（ガイド）";
         let desc = "特別な定義枠には当てはまりませんが、互いの違いを尊重し、学び合うことで魂が成長する自由な関係です。型にはまらない新しい関係性を築けます。";
-        let isSpecial = false;
-
+        
         // 相性ロジック
         if (n1 + n2 === 21) {
             title = "神秘キン（惹かれ合う魂）";
             desc = "前世からの約束があるかのように、理屈抜きで強く惹かれ合う関係。互いに刺激し合い、予期せぬ奇跡を起こすパートナーです。";
-            isSpecial = true;
         } else if (Math.abs(n1 - n2) === 10) {
             title = "反対キン（視点を広げる）";
             desc = "背中合わせの関係。自分に見えない世界を相手が見ています。反発せず尊重すれば、誰よりも視野を広げてくれる最強のビジネスパートナーにもなり得ます。";
-            isSpecial = true;
-        } else if ((n1 + n2 === 19) || (n1 + n2 === 39) || (Math.abs(n1-n2)===0 && false)) { 
-            // 類似キンの簡易判定ロジック(注:厳密な計算は複雑なためここでは簡易版)
-            // 実際は表参照が確実ですが、今回はコード量の関係で簡易ロジックを採用
-            // ※より正確にするなら組み合わせ配列を持つべき
         } 
         
         // 類似キン（簡易リスト照合）
@@ -441,11 +670,9 @@
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
         document.getElementById(tabName).classList.remove('hidden');
         
-        // ボタンのActive切り替え
         const btnIndex = tabName === 'personal' ? 0 : 1;
         document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
         
-        // 結果も隠す
         document.getElementById("personalResult").classList.add("hidden");
         document.getElementById("matchResult").classList.add("hidden");
     }
@@ -453,12 +680,10 @@
     function shareTwitter() {
         if(!currentResult.title) return;
         const text = encodeURIComponent(`${currentResult.title}\n${currentResult.text}\n#マヤ暦診断 #MAYACOSMOS`);
-        const url = encodeURIComponent(location.href); // 実際の本番URLを入れるのが理想
+        // 本番環境のURLがあればここに入れる
+        const url = encodeURIComponent(location.href); 
         window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
     }
-
-    // デフォルト日付セット（今日）
-    // document.getElementById("myDate").valueAsDate = new Date();
 </script>
 
 </body>
